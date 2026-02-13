@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 สำหรับ Pim 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mitr', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float-up 8s infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main card */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transform: scale(0);
+            animation: pop-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes pop-in {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Big heart button */
+        .big-heart {
+            font-size: 100px;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            user-select: none;
+            margin: 30px 0;
+            filter: drop-shadow(0 10px 20px rgba(245, 87, 108, 0.3));
+        }
+
+        .big-heart:hover {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 15px 30px rgba(245, 87, 108, 0.5));
+        }
+
+        .big-heart:active {
+            transform: scale(0.9) rotate(-10deg);
+        }
+
+        /* Counter */
+        .counter {
+            font-size: 1.5em;
+            color: #f5576c;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        /* Hidden message */
+        .hidden-message {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, margin 0.5s ease-out;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 0 30px;
+            margin: 0;
+        }
+
+        .hidden-message.show {
+            max-height: 500px;
+            margin: 30px 0;
+            padding: 30px;
+        }
+
+        .hidden-message p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        /* Button */
+        .btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Mitr', sans-serif;
+            font-weight: 500;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Question section */
+        .question-section {
+            margin-top: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .question-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .answer-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .no-btn {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        /* Final message */
+        .final-message {
+            display: none;
+            animation: pop-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .final-message.show {
+            display: block;
+        }
+
+        .celebration {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: rotate-scale 1s infinite;
+        }
+
+        @keyframes rotate-scale {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .big-heart {
+                font-size: 80px;
+            }
+
+            .question {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div class="container">
+        <div class="card">
+            <h1>💕 Pim 💕</h1>
+            <p class="subtitle">จากสุดหล่อที่รัก Pim ที่สุดในโลกก</p>
+
+            <div id="mainContent">
+                <p style="color: #666; font-size: 1.1em; margin-bottom: 20px;">
+                    กดหัวใจอันนี้หลายๆทีเลยนะ 🥺
+                </p>
+
+                <div class="big-heart" id="bigHeart">❤️</div>
+
+                <div class="counter">
+                    คลิกไปแล้ว <span id="clickCount">0</span> ครั้ง
+                </div>
+
+                <div class="hidden-message" id="hiddenMessage">
+                    <p>🌟 <strong>รู้ไหมว่า...</strong></p>
+                    <p>ทุกๆ วันที่ได้คุยกับ Pim</p>
+                    <p>คือวันที่พิเศษที่สุดสำหรับเราเลยนะะ 💖</p>
+                    <p>วันวาเลนไทน์ปีนี้ เราอยากบอกว่า...</p>
+                    <p><strong>I LOVE YOU นะจุบๆ" 🥰</strong></p>
+                    <button class="btn" onclick="showQuestion()">ถัดไป →</button>
+                </div>
+            </div>
+
+            <div class="question-section" id="questionSection">
+                <p class="question">Pim รักเราไหมอะะ? 🥺</p>
+                <div class="answer-buttons">
+                    <button class="btn" onclick="answerYes()">รัก! 💕</button>
+                    <button class="btn no-btn" id="noBtn" onmouseover="moveButton()">ไม่รัก</button>
+                </div>
+            </div>
+
+            <div class="final-message" id="finalMessage">
+                <div class="celebration">🎉💖🎊</div>
+                <h2 style="color: #f5576c; margin: 20px 0;">เก่งมากกกก กดได้ถูกใจจ 5555</h2>
+                <p style="color: #666; font-size: 1.2em; line-height: 1.8;">
+
+                    ขอให้เราสองคนมีความสุขไปด้วยกันนานๆ นะ🥰<br>
+                    <strong>Happy Valentine's Day! 💕</strong>
+                </p>
+                <div style="margin-top: 30px; font-size: 3em;">
+                    👫💖✨
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHeart() {
+            const heartBg = document.getElementById('heartBg');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+            heartBg.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Generate floating hearts periodically
+        setInterval(createFloatingHeart, 500);
+
+        // Big heart click counter
+        let clickCount = 0;
+        const bigHeart = document.getElementById('bigHeart');
+        const clickCountDisplay = document.getElementById('clickCount');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+
+        bigHeart.addEventListener('click', function () {
+            clickCount++;
+            clickCountDisplay.textContent = clickCount;
+
+            // Create explosion effect
+            for (let i = 0; i < 5; i++) {
+                createHeartExplosion(event.clientX, event.clientY);
+            }
+
+            // Show hidden message after 5 clicks
+            if (clickCount >= 5) {
+                hiddenMessage.classList.add('show');
+            }
+        });
+
+        // Heart explosion effect
+        function createHeartExplosion(x, y) {
+            const heart = document.createElement('div');
+            heart.textContent = '💕';
+            heart.style.position = 'fixed';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.fontSize = '30px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '1000';
+            heart.style.transition = 'all 1s ease-out';
+            document.body.appendChild(heart);
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 200 + 100;
+            const dx = Math.cos(angle) * distance;
+            const dy = Math.sin(angle) * distance;
+
+            setTimeout(() => {
+                heart.style.transform = `translate(${dx}px, ${dy}px) scale(0)`;
+                heart.style.opacity = '0';
+            }, 10);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1000);
+        }
+
+        // Show question section
+        function showQuestion() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('questionSection').classList.add('show');
+        }
+
+        // Move "No" button on hover or touch (works on mobile too!)
+        function moveButton(event) {
+            // Prevent default to avoid triggering the button
+            if (event) {
+                event.preventDefault();
+            }
+
+            const btn = document.getElementById('noBtn');
+            const maxX = window.innerWidth - btn.offsetWidth - 100;
+            const maxY = window.innerHeight - btn.offsetHeight - 100;
+
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // Add mobile support for the "No" button
+        document.addEventListener('DOMContentLoaded', function () {
+            const noBtn = document.getElementById('noBtn');
+
+            // For mobile: move button when trying to touch it
+            noBtn.addEventListener('touchstart', function (e) {
+                e.preventDefault();
+                moveButton(e);
+            });
+
+            // Also prevent actual click on mobile
+            noBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                moveButton(e);
+            });
+        });
+
+        // Answer Yes
+        function answerYes() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('finalMessage').classList.add('show');
+
+            // Create celebration hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createCelebrationHeart();
+                }, i * 100);
+            }
+        }
+
+        // Celebration hearts
+        function createCelebrationHeart() {
+            const heart = document.createElement('div');
+            heart.textContent = ['❤️', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '-50px';
+            heart.style.fontSize = (Math.random() * 40 + 30) + 'px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '1000';
+            heart.style.transition = 'all 3s ease-out';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.top = '100vh';
+                heart.style.transform = 'rotate(360deg)';
+                heart.style.opacity = '0';
+            }, 10);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
